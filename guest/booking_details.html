@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <title>Booking Details</title>
+  <link href="guest.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <div class="role-navigation extracted-inline-1">
+   <div class="role-navigation-inner">
+    <a class="role-home-link" href="index.html">
+     Hotel Relex Home
+    </a>
+    <nav aria-label="Role pages" class="role-navigation-links">
+     <a class="role-nav-link" href="room_search.html">
+      Room Search
+     </a>
+     <a class="role-nav-link" href="room_details.html">
+      Room Details
+     </a>
+     <a class="role-nav-link" href="my_bookings.html">
+      My Bookings
+     </a>
+     <a class="role-nav-link current" href="booking_details.html">
+      Booking Details
+     </a>
+     <a class="role-nav-link" href="profile.html">
+      Profile
+     </a>
+     <a class="role-nav-link" href="reviews.html">
+      Reviews
+     </a>
+     <a class="role-nav-link" href="service_requests.html">
+      Service Requests
+     </a>
+    </nav>
+   </div>
+  </div>
+  <form id="booking_detailsForm" novalidate>
+   <table align="center" border="1">
+    <tr>
+     <td>
+      <fieldset>
+       <legend>Booking Details</legend>
+       <table>
+        <tr>
+         <td>
+          <label for="booking id">Booking ID</label>
+         </td>
+         <td>
+          <input id="booking id" name="booking id" type="text"/>
+            <span id="booking_details_bookingidError" class="error"></span>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          <label for="room type">Room Type</label>
+         </td>
+         <td>
+          <input id="room type" name="room type" type="text"/>
+            <span id="booking_details_roomtypeError" class="error"></span>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          <label for="check in date">Check in Date</label>
+         </td>
+         <td>
+          <input id="check in date" name="check in date" type="date"/>
+            <span id="booking_details_checkindateError" class="error"></span>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          <label for="check out date">Check out Date</label>
+         </td>
+         <td>
+          <input id="check out date" name="check out date" type="date"/>
+            <span id="booking_details_checkoutdateError" class="error"></span>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          <label for="number of guests">Number of Guests</label>
+         </td>
+         <td>
+          <input id="number of guests" name="number of guests" type="number" min="1" step="1" required/>
+            <span id="booking_details_numberofguestsError" class="error"></span>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          <label for="total amount">Total Amount</label>
+         </td>
+         <td>
+          <input id="total amount" name="total amount" type="text" readonly placeholder="Automatically calculated"/>
+            <span id="booking_details_totalamountError" class="error"></span>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          <label for="booking status">Booking Status</label>
+         </td>
+         <td>
+          <select id="booking status" name="booking status" required>
+              <option value="">Select Booking Status</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Checked In">Checked In</option>
+              <option value="Checked Out">Checked Out</option>
+              <option value="Cancelled">Cancelled</option>
+             </select>
+            <span id="booking_details_bookingstatusError" class="error"></span>
+         </td>
+        </tr>
+        <tr>
+         <td>
+          <input type="submit" value="Search Booking"/>
+          <input type="reset" value="Reset"/>
+         </td>
+        </tr>
+       </table>
+      </fieldset>
+     </td>
+    </tr>
+   </table>
+  </form>
+     <script src="js/booking_details.js"></script>
+
+
+    <footer>
+        <p>&copy; 2026 Hotel Relax. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
