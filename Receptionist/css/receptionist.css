@@ -1,0 +1,307 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    background-color: aliceblue;
+    color: midnightblue;
+    font-family: Arial, sans-serif;
+}
+
+.role-navigation {
+    background-color: #164b40;
+    padding: 12px;
+    margin-bottom: 25px;
+}
+
+.role-home-link,
+.role-nav-link {
+    display: inline-block;
+    padding: 10px;
+    margin: 4px;
+    color: white;
+    text-decoration: none;
+}
+
+.role-home-link {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.role-nav-link:hover,
+.role-nav-link.current {
+    background-color: #47766c;
+}
+
+/* Receptionist dashboard */
+.container {
+    width: 95%;
+    max-width: 1200px;
+    margin: 25px auto;
+}
+
+.section-heading {
+    margin-bottom: 20px;
+    color: midnightblue;
+}
+
+.page-card {
+    display: inline-block;
+    vertical-align: top;
+    width: 30%;
+    min-height: 135px;
+    margin: 10px 1%;
+    padding: 20px;
+    background-color: white;
+    border: 1px solid #b8cce5;
+    border-radius: 8px;
+    color: midnightblue;
+    text-decoration: none;
+}
+
+.page-card strong,
+.page-card span {
+    display: block;
+    margin: 10px 0;
+}
+
+.page-card strong {
+    color: #245f86;
+    font-size: 18px;
+}
+
+.page-card:hover {
+    background-color: #f4f8ff;
+    border-color: royalblue;
+}
+
+/* Guest service forms */
+form {
+    width: 90%;
+    max-width: 1050px;
+    margin: 25px auto;
+    padding: 25px;
+    background-color: white;
+    border: 1px solid #b8cce5;
+    border-radius: 8px;
+}
+
+fieldset {
+    margin: 8px;
+    padding: 20px;
+    border: 1px solid #5268b8;
+}
+
+legend {
+    padding: 5px 10px;
+    color: royalblue;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+form table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+form td {
+    padding: 8px;
+}
+
+label {
+    color: midnightblue;
+}
+
+input,
+select,
+textarea {
+    width: 95%;
+    padding: 10px;
+    margin: 5px 0;
+    border: 1px solid #b8cce5;
+    border-radius: 4px;
+    background-color: white;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: auto;
+}
+
+textarea {
+    min-height: 80px;
+}
+
+button,
+input[type="submit"],
+input[type="reset"] {
+    width: auto;
+    padding: 11px 20px;
+    margin: 8px 5px;
+    border: 1px solid royalblue;
+    border-radius: 4px;
+    background-color: royalblue;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover,
+input[type="submit"]:hover,
+input[type="reset"]:hover {
+    background-color: midnightblue;
+}
+
+/* Room status and billing tables */
+table {
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 10px;
+}
+
+th {
+    background-color: #164b40;
+    color: white;
+}
+
+.error,
+.validation-error {
+    color: red;
+}
+
+footer {
+    margin-top: 25px;
+    padding: 15px;
+    background-color: #164b40;
+    color: white;
+    text-align: center;
+}
+
+@media (max-width: 700px) {
+    body {
+        padding: 8px;
+    }
+
+    .page-card {
+        width: 100%;
+    }
+
+    .role-nav-link,
+    .role-home-link {
+        display: block;
+    }
+
+    form {
+        width: 100%;
+        padding: 10px;
+    }
+
+    form table,
+    form tbody,
+    form tr,
+    form td {
+        display: block;
+        width: 100%;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+    }
+}
+/* Same form layout for every role - simple Week 04 CSS */
+form {
+    width: 90%;
+    max-width: 1320px;
+    margin: 25px auto;
+    padding: 30px;
+    background-color: white;
+    border: 1px solid #b8cce5;
+    border-radius: 8px;
+}
+
+form > table {
+    width: 100%;
+    border: 0;
+    border-collapse: collapse;
+}
+
+form > table > tbody > tr > td {
+    padding: 0;
+    border: 0;
+}
+
+form fieldset {
+    width: 100%;
+    min-height: 320px;
+    padding: 25px;
+    border: 1px solid royalblue;
+}
+
+form legend {
+    padding: 5px 12px;
+    color: royalblue;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+form fieldset table {
+    width: 100%;
+    border: 0;
+    border-collapse: collapse;
+}
+
+form fieldset td {
+    width: 50%;
+    padding: 12px 10px;
+    border: 0;
+    vertical-align: middle;
+}
+
+form fieldset label {
+    display: block;
+    font-size: 18px;
+    color: midnightblue;
+}
+
+form fieldset input:not([type=radio]):not([type=checkbox]),
+form fieldset select,
+form fieldset textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 5px 0;
+    border: 1px solid #b8cce5;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+form fieldset textarea {
+    min-height: 90px;
+}
+
+form fieldset button,
+form fieldset input[type=submit],
+form fieldset input[type=reset] {
+    width: auto;
+    padding: 12px 25px;
+    margin: 10px 5px;
+    background-color: royalblue;
+    color: white;
+    border: 1px solid royalblue;
+    border-radius: 5px;
+}
+
+@media (max-width: 700px) {
+    form { width: 100%; padding: 12px; }
+    form fieldset { padding: 12px; }
+    form fieldset table, form fieldset tbody,
+    form fieldset tr, form fieldset td {
+        display: block;
+        width: 100%;
+    }
+}
