@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<head>
+ <link href="admin.css" rel="stylesheet"/>
+ <title>Service Maintenance Dispatch Form</title>
+</head>
+<body>
+ <div class="role-navigation extracted-inline-1">
+  <div class="role-navigation-inner">
+   <a class="role-home-link" href="index.html">
+    Hotel Relax Home
+   </a>
+   <nav aria-label="Role pages" class="role-navigation-links">
+    <a class="role-nav-link" href="Admin - Add  Edit Booking Form.html">
+     Manage Bookings
+    </a>
+    <a class="role-nav-link" href="Admin - Add  Edit Guest Profile Form.html">
+     Guest Profiles
+    </a>
+    <a class="role-nav-link" href="Admin - Add  Edit Physical Room Form.html">
+     Physical Rooms
+    </a>
+    <a class="role-nav-link" href="Admin - Add  Edit Room Type &amp; Amenities Form.html">
+     Room Types
+    </a>
+    <a class="role-nav-link" href="Admin - Add  Edit Staff Member &amp; Role Form.html">
+     Staff &amp; Roles
+    </a>
+    <a class="role-nav-link" href="Admin - Broadcast Announcement Form.html">
+     Announcements
+    </a>
+    <a class="role-nav-link" href="Admin - Financial Revenue Report Filter Form.html">
+     Revenue Reports
+    </a>
+    <a class="role-nav-link" href="Admin - Seasonal Pricing Rule Form.html">
+     Seasonal Pricing
+    </a>
+    <a class="role-nav-link current" href="Admin - Service &amp; Maintenance Dispatch Form.html">
+     Maintenance Dispatch
+    </a>
+   </nav>
+  </div>
+ </div>
+ <form id="adminForm" class="extracted-inline-2" novalidate>
+  <table align="center" border="1">
+   <tr>
+    <td>
+     <fieldset>
+      <legend>Service &amp; Maintenance Dispatch Form</legend>
+      <table>
+       <tr>
+        <td>
+         <label for="requestCategory">Category</label>
+        </td>
+        <td>
+         <select id="requestCategory" name="category">
+            <span class="error" id="requestCategoryError"></span>
+          <option value="service">Guest Service Request</option>
+          <option value="maintenance">Maintenance &amp; Repair</option>
+         </select>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <label for="serviceType">Service / Issue Type</label>
+        </td>
+        <td>
+         <select id="serviceType" name="service_type">
+            <span class="error" id="serviceTypeError"></span>
+          <option value="room_service">Room Service Dining</option>
+          <option value="laundry">Laundry</option>
+          <option value="toiletries">Extra Toiletries</option>
+          <option value="extra_bed">Extra Bed</option>
+          <option value="plumbing">Plumbing</option>
+          <option value="electrical">Electrical</option>
+         </select>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <label for="severity">Severity / Priority</label>
+        </td>
+        <td>
+         <select id="severity" name="severity">
+            <span class="error" id="severityError"></span>
+          <option value="low">Low (Routine)</option>
+          <option selected="" value="medium">Medium (Standard)</option>
+          <option value="high">High (Urgent)</option>
+         </select>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <label for="adminReqRoomId">Room Number</label>
+        </td>
+        <td>
+         <select id="adminReqRoomId" name="room_id">
+         <span class="error" id="adminReqRoomIdError"></span>
+          <option value="">Select Room...</option>
+          <option value="3001">Room 101</option>
+          <option value="3002">Room 102</option>
+          <option value="3003">Room 205</option>
+         </select>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <label for="reportedBy">Reported By</label>
+        </td>
+        <td>
+         <select id="reportedBy" name="reported_by">
+         <span class="error" id="reportedByError"></span>
+          <option value="">Select Guest or Staff...</option>
+          <option value="1001">Guest</option>
+          <option value="1050">Housekeeping Staff</option>
+         </select>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <label for="adminReqStatus">Ticket Status</label>
+        </td>
+        <td>
+         <select id="adminReqStatus" name="status">
+          <option selected="" value="pending">Pending</option>
+          <option value="in_progress">In Progress</option>
+          <option value="completed">Completed</option>
+         </select>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <label for="requestDescription">Description / Details</label>
+        </td>
+        <td>
+         <textarea id="requestDescription" name="description">
+                                    </textarea>
+         <span class="error" id="requestDescriptionError"></span>
+        </td>
+       </tr>
+       <tr>
+        <td align="center">
+         <button name="submit_request" type="submit">Submit Request</button>
+         <button type="reset">Reset</button>
+        </td>
+       </tr>
+      </table>
+     </fieldset>
+    </td>
+   </tr>
+  </table>
+ </form>
+ <script src="js/service_requests.js"></script>
+
+
+    <footer>
+        <p>&copy; 2026 Hotel Relax. All rights reserved.</p>
+    </footer>
+
+</body>

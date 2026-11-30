@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<head>
+ <link href="admin.css" rel="stylesheet"/>
+ <title>Add / Edit Physical Room Form</title>
+</head>
+<body>
+ <div class="role-navigation extracted-inline-1">
+  <div class="role-navigation-inner">
+   <a class="role-home-link" href="index.html">
+    Hotel Relex Home
+   </a>
+   <nav aria-label="Role pages" class="role-navigation-links">
+    <a class="role-nav-link" href="Admin - Add  Edit Booking Form.html">
+     Manage Bookings
+    </a>
+    <a class="role-nav-link" href="Admin - Add  Edit Guest Profile Form.html">
+     Guest Profiles
+    </a>
+    <a class="role-nav-link current" href="Admin - Add  Edit Physical Room Form.html">
+     Physical Rooms
+    </a>
+    <a class="role-nav-link" href="Admin - Add  Edit Room Type &amp; Amenities Form.html">
+     Room Types
+    </a>
+    <a class="role-nav-link" href="Admin - Add  Edit Staff Member &amp; Role Form.html">
+     Staff &amp; Roles
+    </a>
+    <a class="role-nav-link" href="Admin - Broadcast Announcement Form.html">
+     Announcements
+    </a>
+    <a class="role-nav-link" href="Admin - Financial Revenue Report Filter Form.html">
+     Revenue Reports
+    </a>
+    <a class="role-nav-link" href="Admin - Seasonal Pricing Rule Form.html">
+     Seasonal Pricing
+    </a>
+    <a class="role-nav-link" href="Admin - Service &amp; Maintenance Dispatch Form.html">
+     Maintenance Dispatch
+    </a>
+   </nav>
+  </div>
+ </div>
+ <form id="adminForm" class="extracted-inline-2" novalidate>
+  <table align="center" border="1">
+   <tr>
+    <td>
+     <fieldset>
+      <legend>Physical Room Form</legend>
+      <table>
+       <tr>
+        <td>
+         <label for="roomNumber">Room Number</label>
+        </td>
+        <td>
+         <input id="roomNumber" name="room_number" type="text"/>
+         <span class="error" id="roomNumberError"></span>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <label for="floor">Floor Number</label>
+        </td>
+        <td>
+         <input id="floor" name="floor" type="number" min="0" step="1"/>
+         <span class="error" id="floorError"></span>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <label for="roomType">Room Type Category</label>
+        </td>
+        <td>
+            <select id="roomType" name="room_type_id">
+                
+                <option value="">Select a Room Type...</option>
+                <option value="1">Standard Twin Room</option>
+                <option value="2">Deluxe King Room</option>
+                <option value="3">Executive Suite</option>
+                <option value="4">Presidential Penthouse</option>
+            </select>
+            <span class="error" id="roomTypeError"></span>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <label for="roomStatus">Operational Status</label>
+        </td>
+        <td>
+         <select id="roomStatus" name="status">
+          <option selected="" value="available">Available (Clean)</option>
+          <option value="occupied">Occupied</option>
+          <option value="dirty">Dirty</option>
+          <option value="maintenance">Maintenance</option>
+          <option value="blocked">Blocked</option>
+         </select>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <label for="roomNotes">Notes / Remarks</label>
+        </td>
+        <td>
+         <textarea id="roomNotes" name="notes">
+                                    </textarea>
+        </td>
+       </tr>
+       <tr>
+        <td align="center">
+         <button name="save_room" type="submit">Save Room Details</button>
+         <button type="reset">Reset</button>
+        </td>
+       </tr>
+      </table>
+     </fieldset>
+    </td>
+   </tr>
+  </table>
+ </form>
+ <script src="js/physical_room.js"></script>
+
+
+    <footer>
+        <p>&copy; 2026 Hotel Relax. All rights reserved.</p>
+    </footer>
+
+</body>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<head>
+ <link href="admin.css" rel="stylesheet"/>
+ <title>Add / Edit Room Type Amenities Form</title>
+</head>
+<body>
+ <div class="role-navigation extracted-inline-1">
+  <div class="role-navigation-inner">
+   <a class="role-home-link" href="index.html">
+    Hotel Relax Home
+   </a>
+   <nav aria-label="Role pages" class="role-navigation-links">
+    <a class="role-nav-link" href="Admin - Add  Edit Booking Form.html">
+     Manage Bookings
+    </a>
+    <a class="role-nav-link" href="Admin - Add  Edit Guest Profile Form.html">
+     Guest Profiles
+    </a>
+    <a class="role-nav-link" href="Admin - Add  Edit Physical Room Form.html">
+     Physical Rooms
+    </a>
+    <a class="role-nav-link current" href="Admin - Add  Edit Room Type &amp; Amenities Form.html">
+     Room Types
+    </a>
+    <a class="role-nav-link" href="Admin - Add  Edit Staff Member &amp; Role Form.html">
+     Staff &amp; Roles
+    </a>
+    <a class="role-nav-link" href="Admin - Broadcast Announcement Form.html">
+     Announcements
+    </a>
+    <a class="role-nav-link" href="Admin - Financial Revenue Report Filter Form.html">
+     Revenue Reports
+    </a>
+    <a class="role-nav-link" href="Admin - Seasonal Pricing Rule Form.html">
+     Seasonal Pricing
+    </a>
+    <a class="role-nav-link" href="Admin - Service &amp; Maintenance Dispatch Form.html">
+     Maintenance Dispatch
+    </a>
+   </nav>
+  </div>
+ </div>
+ <form id="adminForm" class="extracted-inline-2" novalidate>
+  <table align="center" border="1">
+   <tr>
+    <td>
+     <fieldset>
+      <legend>Add / Edit Room Type &amp; Amenities Form</legend>
+      <table>
+       <tr>
+        <td>
+         <label for="typeName">Type Name</label>
+        </td>
+        <td>
+         <input id="typeName" name="type_name" type="text"/>
+         <span class="error" id="typeNameError"></span>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <label for="basePrice">Price / Night</label>
+        </td>
+        <td>
+         <input id="basePrice" name="base_price" type="number" min="0.01" step="0.01"/>
+         <span class="error" id="basePriceError"></span>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <label for="maxGuests">Max Guests Capacity</label>
+        </td>
+        <td>
+         <input id="maxGuests" name="max_guests" type="number" min="1" step="1"/>
+         <span class="error" id="maxGuestsError"></span>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <label for="typeDescription">Public Description</label>
+        </td>
+        <td>
+         <textarea id="typeDescription" name="description">
+                                    </textarea>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <label for="image">Image</label>
+        </td>
+        <td>
+         <input accept="image/jpeg,image/png,image/webp" id="image" name="image" type="file"/>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         Included Amenities
+        </td>
+        <td>
+         <label><input checked="" type="checkbox" value="wifi"/> Free Wi-Fi</label>
+         <br/>
+         <label><input checked="" type="checkbox" value="tv"/> Smart TV</label>
+         <br/>
+         <label><input checked="" type="checkbox" value="ac"/> Air Conditioning</label>
+         <br/>
+         <label><input type="checkbox" value="minibar"/> Stocked Minibar</label>
+         <br/>
+         <label><input type="checkbox" value="bathtub"/> Jacuzzi / Bathtub</label>
+         <br/>
+         <label><input checked="" type="checkbox" value="safe"/> In-room Safe</label>
+        </td>
+       </tr>
+       <tr>
+        <td align="center">
+         <button name="save_room_type" type="submit">Save Room Type</button>
+         <button type="reset">Reset</button>
+        </td>
+       </tr>
+      </table>
+     </fieldset>
+    </td>
+   </tr>
+  </table>
+ </form>
+ <script src="js/room_type.js"></script>
+
+
+    <footer>
+        <p>&copy; 2026 Hotel Relax. All rights reserved.</p>
+    </footer>
+
+</body>

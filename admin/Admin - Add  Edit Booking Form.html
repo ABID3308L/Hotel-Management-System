@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<head>
+ <link href="admin.css" rel="stylesheet"/>
+ <title>Add / Edit Booking Form</title>
+</head>
+<body>
+ <div class="role-navigation extracted-inline-1">
+  <div class="role-navigation-inner">
+   <a class="role-home-link" href="index.html">
+    Hotel Relax Home
+   </a>
+   <nav aria-label="Role pages" class="role-navigation-links">
+    <a class="role-nav-link current" href="Admin - Add  Edit Booking Form.html">
+     Manage Bookings
+    </a>
+    <a class="role-nav-link" href="Admin - Add  Edit Guest Profile Form.html">
+     Guest Profiles
+    </a>
+    <a class="role-nav-link" href="Admin - Add  Edit Physical Room Form.html">
+     Physical Rooms
+    </a>
+    <a class="role-nav-link" href="Admin - Add  Edit Room Type &amp; Amenities Form.html">
+     Room Types
+    </a>
+    <a class="role-nav-link" href="Admin - Add  Edit Staff Member &amp; Role Form.html">
+     Staff &amp; Roles
+    </a>
+    <a class="role-nav-link" href="Admin - Broadcast Announcement Form.html">
+     Announcements
+    </a>
+    <a class="role-nav-link" href="Admin - Financial Revenue Report Filter Form.html">
+     Revenue Reports
+    </a>
+    <a class="role-nav-link" href="Admin - Seasonal Pricing Rule Form.html">
+     Seasonal Pricing
+    </a>
+    <a class="role-nav-link" href="Admin - Service &amp; Maintenance Dispatch Form.html">
+     Maintenance Dispatch
+    </a>
+   </nav>
+  </div>
+ </div>
+ <form id="adminForm" class="extracted-inline-2" novalidate>
+  <table align="center" border="1">
+   <tr>
+    <td>
+     <fieldset>
+      <legend>Booking Form</legend>
+      <table>
+       <tr>
+        <td>
+         <label for="admin_guest_id">Select Guest</label>
+        </td>
+        <td>
+         <select id="admin_guest_id" name="guest_id">
+         <span class="error" id="admin_guest_idError"></span>
+          <option value="">-- Search existing guests --</option>
+          <option value="1001">Shahadat (8837473383)</option>
+          <option value="1002">Abid (938983029938)</option>
+          <option value="1003">Hasan Ankon (8938983938937)</option>
+         </select>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <label for="admin_booking_source">Booking Source</label>
+        </td>
+        <td>
+         <select id="admin_booking_source" name="source">
+          <option value="online">Online Web Portal</option>
+          <option value="walk_in">Front Desk Walk-In</option>
+          <option value="phone">Telephone Reservation</option>
+         </select>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <label for="admin_room_type_id">Room Type</label>
+        </td>
+        <td>
+         <select id="admin_room_type_id" name="room_type_id">
+         <span class="error" id="admin_room_type_idError"></span>
+          <option value="">Select Room Type...</option>
+          <option value="1">Standard Twin Room</option>
+          <option value="2">Deluxe King Room</option>
+          <option value="3">Executive Suite</option>
+          <option value="4">Presidential Penthouse</option>
+         </select>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <label for="admin_room_id">Assign Physical Room</label>
+        </td>
+        <td>
+         <select id="admin_room_id" name="room_id">
+         <span class="error" id="admin_room_idError"></span>
+          <option value="">Select</option>
+          <option value="3001">Rm 101 (Standard Twin)</option>
+          <option value="3002">Rm 102 (Standard Twin)</option>
+          <option value="3003">Rm 201 (Deluxe King)</option>
+          <option value="3004">Rm 301 (Executive Suite)</option>
+         </select>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <label for="admin_checkin_date">Check-in Date</label>
+        </td>
+        <td>
+         <input id="admin_checkin_date" name="checkin_date" type="date"/>
+         <span class="error" id="admin_checkin_dateError"></span>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <label for="admin_checkout_date">Check-out Date</label>
+        </td>
+        <td>
+         <input id="admin_checkout_date" name="checkout_date" type="date"/>
+         <span class="error" id="admin_checkout_dateError"></span>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <label for="admin_num_guests">Guests Count</label>
+        </td>
+        <td>
+         <input id="admin_num_guests" name="num_guests" type="number" min="1" step="1"/>
+         <span class="error" id="admin_num_guestsError"></span>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <label for="admin_booking_status">Booking Status</label>
+        </td>
+        <td>
+         <select id="admin_booking_status" name="status">
+          <option value="pending">Pending</option>
+          <option selected="" value="confirmed">Confirmed</option>
+          <option value="checked_in">Checked In</option>
+          <option value="checked_out">Checked Out</option>
+          <option value="cancelled">Cancelled</option>
+         </select>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <label for="admin_total_price">Total Price ($)</label>
+        </td>
+        <td>
+         <input id="admin_total_price" name="total_price" type="number" min="0.01" step="0.01"/>
+         <span class="error" id="admin_total_priceError"></span>
+        </td>
+       </tr>
+       <tr>
+        <td>
+         <label for="admin_special_requests">Special Requests</label>
+        </td>
+        <td>
+         <textarea id="admin_special_requests" name="special_requests">
+                                    </textarea>
+        </td>
+       </tr>
+       <tr>
+        <td align="center">
+         <button name="save_booking" type="submit">Save Booking Record</button>
+         <button type="reset">Reset</button>
+        </td>
+       </tr>
+      </table>
+     </fieldset>
+    </td>
+   </tr>
+  </table>
+ </form>
+ <script src="js/book_room.js"></script>
+
+
+    <footer>
+        <p>&copy; 2026 Hotel Relax. All rights reserved.</p>
+    </footer>
+
+</body>
