@@ -1,6 +1,4 @@
-/* Hotel Relax - Guest CSS */
 
-/* Page */
 * {
     box-sizing: border-box;
 }
@@ -13,11 +11,13 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* Guest navigation */
 .role-navigation {
     background-color: #164b40;
     padding: 12px;
     margin-bottom: 25px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 .role-home-link,
@@ -39,7 +39,6 @@ body {
     background-color: #47766c;
 }
 
-/* Guest page area and cards */
 .container {
     width: 95%;
     max-width: 1200px;
@@ -81,23 +80,58 @@ body {
     border-color: royalblue;
 }
 
-/* Guest forms and booking details */
-
+form {
+    width: 90%;
+    max-width: 1320px;
+    margin: 25px auto;
+    padding: 30px;
+    background-color: white;
+    border: 1px solid #b8cce5;
+    border-radius: 8px;
+}
 
 fieldset {
-    padding: 20px;
-    border: 1px solid #5268b8;
+    width: 100%;
+    min-height: 320px;
+    padding: 25px;
+    border: 1px solid royalblue;
 }
 
 legend {
-    padding: 5px 10px;
+    padding: 5px 12px;
     color: royalblue;
-    font-size: 19px;
+    font-size: 20px;
     font-weight: bold;
 }
 
 label {
+    display: block;
     color: midnightblue;
+    font-size: 18px;
+}
+
+form > table {
+    width: 100%;
+    border: 0;
+    border-collapse: collapse;
+}
+
+form > table > tbody > tr > td {
+    padding: 0;
+    border: 0;
+}
+
+form fieldset table {
+    width: 100%;
+    border: 0;
+    border-collapse: collapse;
+}
+
+form fieldset td {
+    width: 50%;
+    padding: 12px 10px;
+    border: 0;
+    vertical-align: middle;
 }
 
 input,
@@ -111,6 +145,17 @@ textarea {
     background-color: white;
 }
 
+form fieldset input:not([type="radio"]):not([type="checkbox"]),
+form fieldset select,
+form fieldset textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 5px 0;
+    border: 1px solid #b8cce5;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
 input[type="radio"],
 input[type="checkbox"] {
     width: auto;
@@ -118,6 +163,10 @@ input[type="checkbox"] {
 
 textarea {
     min-height: 80px;
+}
+
+form fieldset textarea {
+    min-height: 90px;
 }
 
 button,
@@ -133,13 +182,39 @@ input[type="reset"] {
     cursor: pointer;
 }
 
+form fieldset button,
+form fieldset input[type="submit"],
+form fieldset input[type="reset"] {
+    padding: 12px 25px;
+    margin: 10px 5px;
+    border-radius: 5px;
+}
+
 button:hover,
 input[type="submit"]:hover,
 input[type="reset"]:hover {
     background-color: midnightblue;
 }
 
-/* Guest booking tables */
+.guest-action-cell {
+    width: 100%;
+}
+
+.guest-action-link {
+    display: inline-block;
+    padding: 12px 25px;
+    margin: 10px 5px;
+    border: 1px solid #64748b;
+    border-radius: 5px;
+    background-color: #64748b;
+    color: white;
+    text-decoration: none;
+}
+
+.guest-action-link:hover {
+    background-color: #334155;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
@@ -171,123 +246,78 @@ footer {
     text-align: center;
 }
 
-@media (max-width: 700px) {
-    body {
-        padding: 8px;
-    }
 
-    .page-card {
-        width: 100%;
-        margin: 8px 0;
-    }
-
-    .role-nav-link,
-    .role-home-link {
-        display: block;
-    }
-
-    form,
-    .booking-details,
-    .profile-details,
-    .room-details {
-        width: 100%;
-        padding: 12px;
-    }
-
-    input,
-    select,
-    textarea {
-        width: 100%;
-    }
+.logout-link {
+    background-color: #8b1e1e;
+    border: 1px solid #ffffff;
+    border-radius: 4px;
 }
-/* Same form layout for every role - simple Week 04 CSS */
-form {
-    width: 90%;
-    max-width: 1320px;
-    margin: 25px auto;
-    padding: 30px;
+
+.logout-link:hover {
+    background-color: #b52a2a;
+}
+
+
+/* My Bookings results and action links */
+.form-note {
+    color: #475569;
+    margin: 5px 10px 15px;
+}
+
+.booking-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
     background-color: white;
     border: 1px solid #b8cce5;
-    border-radius: 8px;
+    border-radius: 6px;
 }
 
-form > table {
+.booking-results {
     width: 100%;
-    border: 0;
+    min-width: 900px;
     border-collapse: collapse;
 }
 
-form > table > tbody > tr > td {
-    padding: 0;
-    border: 0;
-}
-
-form fieldset {
-    width: 100%;
-    min-height: 320px;
-    padding: 25px;
-    border: 1px solid royalblue;
-}
-
-form legend {
-    padding: 5px 12px;
-    color: royalblue;
-    font-size: 20px;
-    font-weight: bold;
-}
-
-form fieldset table {
-    width: 100%;
-    border: 0;
-    border-collapse: collapse;
-}
-
-form fieldset td {
-    width: 50%;
-    padding: 12px 10px;
-    border: 0;
-    vertical-align: middle;
-}
-
-form fieldset label {
-    display: block;
-    font-size: 18px;
-    color: midnightblue;
-}
-
-form fieldset input:not([type=radio]):not([type=checkbox]),
-form fieldset select,
-form fieldset textarea {
-    width: 100%;
+.booking-results th,
+.booking-results td {
     padding: 12px;
-    margin: 5px 0;
     border: 1px solid #b8cce5;
+}
+
+.booking-actions {
+    min-width: 210px;
+}
+
+.booking-actions .guest-action-link {
+    margin: 4px 3px;
+    padding: 8px 12px;
+}
+
+.empty-bookings-message {
+    padding: 18px;
+    background-color: white;
+    border: 1px solid #b8cce5;
+    border-radius: 6px;
+}
+
+.database-success {
+    width: 90%;
+    max-width: 1320px;
+    margin: 15px auto;
+    padding: 12px;
+    color: #166534;
+    background-color: #f0fdf4;
+    border: 1px solid #86efac;
     border-radius: 5px;
-    font-size: 16px;
 }
 
-form fieldset textarea {
-    min-height: 90px;
-}
-
-form fieldset button,
-form fieldset input[type=submit],
-form fieldset input[type=reset] {
-    width: auto;
-    padding: 12px 25px;
-    margin: 10px 5px;
-    background-color: royalblue;
-    color: white;
-    border: 1px solid royalblue;
+.database-error {
+    width: 90%;
+    max-width: 1320px;
+    margin: 15px auto;
+    padding: 12px;
+    color: #991b1b;
+    background-color: #fef2f2;
+    border: 1px solid #fca5a5;
     border-radius: 5px;
-}
-
-@media (max-width: 700px) {
-    form { width: 100%; padding: 12px; }
-    form fieldset { padding: 12px; }
-    form fieldset table, form fieldset tbody,
-    form fieldset tr, form fieldset td {
-        display: block;
-        width: 100%;
-    }
 }

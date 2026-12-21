@@ -1,4 +1,13 @@
-document.getElementById("reviewsForm").addEventListener("submit", function(event) {
+const reviewsForm = document.getElementById("reviewsForm");
+const reviewBookingIdInput = document.getElementById("booking id");
+
+// Carry the booking ID forward from the Service Request page.
+const savedReviewBookingId = sessionStorage.getItem("hotelRelexBookingId");
+if (savedReviewBookingId && reviewBookingIdInput.value.trim() === "") {
+    reviewBookingIdInput.value = savedReviewBookingId;
+}
+
+reviewsForm.addEventListener("submit", function(event) {
     let isValid = true;
 
     
@@ -33,7 +42,7 @@ document.getElementById("reviewsForm").addEventListener("submit", function(event
     }
 });
 
-document.getElementById("reviewsForm").addEventListener("reset", function() {
+reviewsForm.addEventListener("reset", function() {
     setTimeout(function() {
         document.getElementById("reviews_bookingidError").textContent = "";
         document.getElementById("reviews_ratingError").textContent = "";

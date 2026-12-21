@@ -16,6 +16,9 @@ body {
     padding: 12px;
     margin-bottom: 25px;
     border: 1px solid #b7c9c5;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 .role-home-link,
@@ -37,7 +40,6 @@ body {
     background-color: #47766c;
     border: 1px solid #b7c9c5;
 }
-
 
 .container {
     width: 95%;
@@ -68,27 +70,27 @@ body {
     text-decoration: none;
 }
 
-.page-card strong,
-.page-card span {
-    display: block;
-    margin: 12px 0;
-}
+    .page-card strong,
+    .page-card span {
+        display: block;
+        margin: 12px 0;
+    }
 
-.page-card strong {
-    color: #245f86;
-    font-size: 18px;
-}
+    .page-card strong {
+        color: #245f86;
+        font-size: 18px;
+    }
 
-.page-card:hover {
-    background-color: #f4f8ff;
-    border-color: royalblue;
-}
+    .page-card:hover {
+        background-color: #f4f8ff;
+        border-color: royalblue;
+    }
 
 form {
     width: 90%;
-    max-width: 1050px;
+    max-width: 1320px;
     margin: 25px auto;
-    padding: 25px;
+    padding: 30px;
     background-color: white;
     border: 1px solid #b8cce5;
     border-radius: 8px;
@@ -96,12 +98,17 @@ form {
 
 fieldset {
     margin: 8px;
-    padding: 22px;
-    border: 1px solid #5268b8;
 }
 
-legend {
-    padding: 5px 10px;
+form fieldset {
+    width: 100%;
+    min-height: 320px;
+    padding: 25px;
+    border: 1px solid royalblue;
+}
+
+form legend {
+    padding: 5px 12px;
     color: royalblue;
     font-size: 20px;
     font-weight: bold;
@@ -112,11 +119,39 @@ form table {
     border-collapse: collapse;
 }
 
+form > table {
+    border: 0;
+}
+
+    form > table > tbody > tr > td {
+        padding: 0;
+        border: 0;
+    }
+
+form fieldset table {
+    width: 100%;
+    border: 0;
+    border-collapse: collapse;
+}
+
 form td {
     padding: 8px;
 }
 
+form fieldset td {
+    width: 50%;
+    padding: 12px 10px;
+    border: 0;
+    vertical-align: middle;
+}
+
 label {
+    color: midnightblue;
+}
+
+form fieldset label {
+    display: block;
+    font-size: 18px;
     color: midnightblue;
 }
 
@@ -132,13 +167,28 @@ textarea {
     color: midnightblue;
 }
 
-input[type="radio"],
-input[type="checkbox"] {
-    width: auto;
+    input[type="radio"],
+    input[type="checkbox"] {
+        width: auto;
+    }
+
+form fieldset input:not([type="radio"]):not([type="checkbox"]),
+form fieldset select,
+form fieldset textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 5px 0;
+    border: 1px solid #b8cce5;
+    border-radius: 5px;
+    font-size: 16px;
 }
 
 textarea {
     min-height: 85px;
+}
+
+form fieldset textarea {
+    min-height: 90px;
 }
 
 button,
@@ -152,6 +202,17 @@ input[type="reset"] {
     background-color: royalblue;
     color: white;
     cursor: pointer;
+}
+
+form fieldset button,
+form fieldset input[type="submit"],
+form fieldset input[type="reset"] {
+    padding: 12px 25px;
+    margin: 10px 5px;
+    border: 1px solid royalblue;
+    border-radius: 5px;
+    background-color: royalblue;
+    color: white;
 }
 
 button:hover,
@@ -173,133 +234,29 @@ footer {
     text-align: center;
 }
 
-@media (max-width: 900px) {
-    .page-card {
-        width: 30%;
-    }
+
+.logout-link {
+    background-color: #8b1e1e;
+    border: 1px solid #ffffff;
+    border-radius: 4px;
 }
 
-@media (max-width: 600px) {
-    body {
-        padding: 8px;
-    }
-
-    .page-card {
-        width: 100%;
-        margin: 8px 0;
-    }
-
-    .role-nav-link,
-    .role-home-link {
-        display: block;
-    }
-
-    form {
-        width: 100%;
-        padding: 10px;
-    }
-
-    fieldset {
-        padding: 10px;
-    }
-
-    form table,
-    form tbody,
-    form tr,
-    form td {
-        display: block;
-        width: 100%;
-    }
+.logout-link:hover {
+    background-color: #b52a2a;
 }
 
 
-form {
-    width: 90%;
-    max-width: 1320px;
-    margin: 25px auto;
-    padding: 30px;
-    background-color: white;
-    border: 1px solid #b8cce5;
-    border-radius: 8px;
-}
-
-form > table {
-    width: 100%;
-    border: 0;
-    border-collapse: collapse;
-}
-
-form > table > tbody > tr > td {
-    padding: 0;
-    border: 0;
-}
-
-form fieldset {
-    width: 100%;
-    min-height: 320px;
-    padding: 25px;
-    border: 1px solid royalblue;
-}
-
-form legend {
-    padding: 5px 12px;
-    color: royalblue;
-    font-size: 20px;
-    font-weight: bold;
-}
-
-form fieldset table {
-    width: 100%;
-    border: 0;
-    border-collapse: collapse;
-}
-
-form fieldset td {
-    width: 50%;
-    padding: 12px 10px;
-    border: 0;
-    vertical-align: middle;
-}
-
-form fieldset label {
-    display: block;
-    font-size: 18px;
-    color: midnightblue;
-}
-
-form fieldset input:not([type=radio]):not([type=checkbox]),
-form fieldset select,
-form fieldset textarea {
-    width: 100%;
-    padding: 12px;
-    margin: 5px 0;
-    border: 1px solid #b8cce5;
-    border-radius: 5px;
-    font-size: 16px;
-}
-
-form fieldset textarea {
-    min-height: 90px;
-}
-
-form fieldset button,
-form fieldset input[type=submit],
-form fieldset input[type=reset] {
-    width: auto;
-    padding: 12px 25px;
-    margin: 10px 5px;
-    background-color: royalblue;
-    color: white;
-    border: 1px solid royalblue;
-    border-radius: 5px;
-}
-
-@media (max-width: 700px) {
-    form { width: 100%; padding: 12px; }
-    form fieldset { padding: 12px; }
-    form fieldset table, form fieldset tbody,
-    form fieldset tr, form fieldset td {
-        display: block;
-        width: 100%;
-    }
-}
+.admin-results {width:95%;max-width:1500px;margin:30px auto;color:midnightblue;text-align:left;font-family:Arial,sans-serif;font-size:16px;}
+.admin-results h2 {font-size:26px;margin:0 0 18px;}
+.admin-table-wrap {width:100%;overflow-x:auto;border:1px solid #b8cce5;border-radius:6px;background:#fff;}
+.admin-record-table {width:100%;min-width:900px;border-collapse:collapse;background:#fff;margin:0;table-layout:auto;}
+.admin-record-table th,.admin-record-table td {padding:16px 12px;border:1px solid #b8cce5;text-align:left;vertical-align:middle;font-size:16px;line-height:1.4;}
+.admin-record-table th {background:#164b40;color:#fff;white-space:nowrap;font-weight:bold;}
+.admin-record-table td {background:#fff;color:midnightblue;overflow-wrap:anywhere;}
+.admin-action-cell {white-space:nowrap;min-width:90px;}
+.admin-results .admin-view-button {display:inline-block;background:#64748b;color:#fff;border:0;border-radius:5px;padding:9px 14px;cursor:pointer;font:inherit;margin:0;}
+.admin-results .admin-view-button:hover {background:#334155;}
+.admin-record-dialog {white-space:normal;width:min(560px,90vw);max-height:85vh;overflow:auto;border:1px solid #b8cce5;border-radius:8px;padding:24px;color:midnightblue;background:white;}
+.admin-record-dialog::backdrop {background:rgba(0,0,0,.45);}
+.admin-record-dialog dt {font-weight:bold;margin-top:10px;}
+.admin-record-dialog dd {margin:4px 0;overflow-wrap:anywhere;}

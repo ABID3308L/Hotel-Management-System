@@ -1,4 +1,13 @@
-document.getElementById("service_requestsForm").addEventListener("submit", function(event) {
+const serviceRequestsForm = document.getElementById("service_requestsForm");
+const serviceBookingIdInput = document.getElementById("booking id");
+
+// Carry the selected booking ID into the Service Request form.
+const savedServiceBookingId = sessionStorage.getItem("hotelRelexBookingId");
+if (savedServiceBookingId && serviceBookingIdInput.value.trim() === "") {
+    serviceBookingIdInput.value = savedServiceBookingId;
+}
+
+serviceRequestsForm.addEventListener("submit", function(event) {
     let isValid = true;
 
    
@@ -33,7 +42,7 @@ document.getElementById("service_requestsForm").addEventListener("submit", funct
     }
 });
 
-document.getElementById("service_requestsForm").addEventListener("reset", function() {
+serviceRequestsForm.addEventListener("reset", function() {
     setTimeout(function() {
         document.getElementById("service_requests_bookingidError").textContent = "";
         document.getElementById("service_requests_servicetypeError").textContent = "";

@@ -11,10 +11,14 @@ function saveSelectedRoom() {
     }
 
     sessionStorage.setItem("hotelRelexNumberOfGuests", numberOfGuestsInput.value);
+    sessionStorage.setItem("hotelRelexCheckInDate", document.getElementById("checkInDate").value);
+    sessionStorage.setItem("hotelRelexCheckOutDate", document.getElementById("checkOutDate").value);
 }
 
 roomTypeSelect.addEventListener("change", saveSelectedRoom);
 numberOfGuestsInput.addEventListener("input", saveSelectedRoom);
+document.getElementById("checkInDate").addEventListener("change", saveSelectedRoom);
+document.getElementById("checkOutDate").addEventListener("change", saveSelectedRoom);
 
 roomSearchForm.addEventListener("submit", function(event) {
     let isValid = true;
@@ -62,14 +66,15 @@ roomSearchForm.addEventListener("submit", function(event) {
         event.preventDefault();
     } else {
         saveSelectedRoom();
-        event.preventDefault();
-        window.location.href = "room_details.html";
+        // If JavaScript validation passes, the form is submitted to PHP.
     }
 });
 
 roomSearchForm.addEventListener("reset", function() {
     sessionStorage.removeItem("hotelRelexSelectedRoomType");
     sessionStorage.removeItem("hotelRelexNumberOfGuests");
+    sessionStorage.removeItem("hotelRelexCheckInDate");
+    sessionStorage.removeItem("hotelRelexCheckOutDate");
 
     setTimeout(function() {
         document.getElementById("room_search_checkInDateError").textContent = "";

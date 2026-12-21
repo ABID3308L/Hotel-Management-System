@@ -38,14 +38,12 @@ const roomInformation = {
 };
 
 
-
 const roomDetailsForm = document.getElementById("room_detailsForm");
 
 const roomTypeInput = document.getElementById("room type");
 const roomPriceInput = document.getElementById("room price");
 const capacityInput = document.getElementById("capacity");
 const roomDescriptionInput = document.getElementById("room description");
-
 
 
 const roomTypeList = document.createElement("datalist");
@@ -82,13 +80,11 @@ roomTypeInput.readOnly = false;
 roomTypeInput.autocomplete = "off";
 
 
-
 roomPriceInput.type = "number";
 roomPriceInput.readOnly = true;
 
 capacityInput.type = "number";
 capacityInput.readOnly = true;
-
 
 
 function updateRoomInformation() {
@@ -105,40 +101,33 @@ function updateRoomInformation() {
 
         roomDescriptionInput.value = roomInformation[roomType].description;
 
-        sessionStorage.setItem("hotelRelexSelectedRoomType", roomType);
-
     } else {
 
         roomPriceInput.value = "";
         capacityInput.value = "";
         roomDescriptionInput.value = "";
-
-        sessionStorage.removeItem("hotelRelexSelectedRoomType");
     }
 }
 
 
-
-roomTypeInput.addEventListener("input", updateRoomInformation);
-roomTypeInput.addEventListener("change", updateRoomInformation);
+roomTypeInput.addEventListener("input", function() {
+    updateRoomInformation();
+    sessionStorage.setItem("hotelRelexSelectedRoomType", roomTypeInput.value.trim());
+});
+roomTypeInput.addEventListener("change", function() {
+    updateRoomInformation();
+    sessionStorage.setItem("hotelRelexSelectedRoomType", roomTypeInput.value.trim());
+});
 roomTypeInput.addEventListener("blur", updateRoomInformation);
 
-
-
-const previouslySelectedRoom = sessionStorage.getItem("hotelRelexSelectedRoomType");
-
-if (previouslySelectedRoom && roomInformation[previouslySelectedRoom]) {
-
-    roomTypeInput.value = previouslySelectedRoom;
-
+// Load the room type selected on the Room Search page.
+const selectedRoomFromSearch = sessionStorage.getItem("hotelRelexSelectedRoomType");
+if (selectedRoomFromSearch) {
+    roomTypeInput.value = selectedRoomFromSearch;
     updateRoomInformation();
 }
 
-
-
 roomDetailsForm.addEventListener("submit", function(event) {
-
-    event.preventDefault();
 
     const roomtypeError = document.getElementById("room_details_roomtypeError");
     const roompriceError = document.getElementById("room_details_roompriceError");
@@ -182,19 +171,14 @@ roomDetailsForm.addEventListener("submit", function(event) {
         flag = false;
     }
 
-    if (flag === true) {
-
-        roomDetailsForm.submit();
+    if (flag === false) {
+        event.preventDefault();
     }
 
 });
 
 
-
 roomDetailsForm.addEventListener("reset", function() {
-
-    sessionStorage.removeItem("hotelRelexSelectedRoomType");
-    sessionStorage.removeItem("hotelRelexNumberOfGuests");
 
     setTimeout(function() {
 

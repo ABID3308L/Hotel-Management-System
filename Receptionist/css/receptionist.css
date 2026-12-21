@@ -14,6 +14,9 @@ body {
     background-color: #164b40;
     padding: 12px;
     margin-bottom: 25px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
 .role-home-link,
@@ -304,4 +307,15 @@ form fieldset input[type=reset] {
         display: block;
         width: 100%;
     }
+}
+
+
+.logout-link {
+    background-color: #8b1e1e;
+    border: 1px solid #ffffff;
+    border-radius: 4px;
+}
+
+.logout-link:hover {
+    background-color: #b52a2a;
 }

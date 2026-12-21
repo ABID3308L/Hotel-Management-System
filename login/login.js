@@ -17,7 +17,7 @@ if (loginForm) {
         if (username === "") messages.push("Username or email is required.");
         if (password.trim() === "") {
             messages.push("Password is required.");
-        } else {
+        } else if (role === "guest") {
             if (password.length < 8) {
                 messages.push("Password must be at least 8 characters.");
             }
@@ -29,21 +29,12 @@ if (loginForm) {
             }
         }
 
-        event.preventDefault();
-
         if (messages.length > 0) {
+            event.preventDefault();
             error.textContent = messages.join(" ");
             error.style.display = "block";
-        } else {
-            const rolePages = {
-                admin: "../admin/index.html",
-                guest: "../guest/index.html",
-                receptionist: "../Receptionist/index.html",
-                housekeeping: "../housekeeping/index.html"
-            };
-
-            window.location.href = rolePages[role];
         }
+        // If JavaScript validation passes, the form is submitted to PHP.
     });
 }
 
@@ -117,22 +108,10 @@ if (signupForm) {
             isValid = false;
         }
 
-        event.preventDefault();
-
-        if (isValid) {
-            const guestAccount = {
-                fullName: name,
-                email: email,
-                username: username,
-                phone: phone,
-                password: password,
-                role: "guest"
-            };
-
-            localStorage.setItem("hotelRelexGuestAccount", JSON.stringify(guestAccount));
-            alert("Sign up completed successfully. Please log in.");
-            window.location.href = "index.html";
+        if (!isValid) {
+            event.preventDefault();
         }
+        // If JavaScript validation passes, the form is submitted to PHP.
     });
 
     signupForm.addEventListener("reset", function () {
